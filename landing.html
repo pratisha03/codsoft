@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harrry Cafe - Delicious Coffee</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1c1410;
+            color: #dddcdc;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto 4rem;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #c2936a;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            
+            
+        }
+
+        .logo-icon {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #bda68a;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li:hover {
+            color: #c2936a;
+        }
+
+        .nav-search-register {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .icon-search {
+            border: none;
+            background: transparent;
+            outline: none;
+            cursor: pointer;
+            color: #bda68a;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .icon-search:hover {
+            color: #c2936a;
+        }
+
+        .btn-register {
+            background-color: #bb8f5f;
+            color: #1c1410;
+            font-weight: 600;
+            padding: 0.5rem 1.3rem;
+            border-radius: 4px;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-register:hover {
+            background-color: #a8733b;
+        }
+
+        .btn-register svg {
+            stroke: #1c1410;
+            width: 14px;
+            height: 14px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .text-content {
+            max-width: 520px;
+        }
+
+        .text-content h1 {
+            font-size: 3rem;
+            margin: 0 0 0.4rem;
+            line-height: 1.15;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .highlight {
+            color: #bb8f5f;
+        }
+
+        .description {
+            font-weight: 400;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #b3aaa3;
+            margin-bottom: 1.7rem;
+    
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-explore {
+            background-color: #bb8f5f;
+            border: none;
+            padding: 0.65rem 1.6rem;
+            color: #1c1410;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+            border-radius: 6px;
+        }
+
+        .btn-explore:hover {
+            background-color: #a8733b;
+        }
+
+        .btn-explore svg {
+            stroke: #1c1410;
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-order {
+            border: 1.8px solid #fff6ea;
+            background: transparent;
+            color: #dddcdc;
+            font-weight: 500;
+            padding: 0.6rem 1.7rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 1rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-order:hover {
+            background-color: #bb8f5f;
+            color: #1c1410;
+            border-color: #bb8f5f;
+        }
+
+        .btn-order svg {
+            stroke: #dddcdc;
+            width: 18px;
+            height: 18px;
+        }
+
+        .image-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .coffee-cup {
+            border-radius: 12px;
+            max-width: 320px;
+            width: 100%;
+            display: block;
+            box-shadow:
+                6px 6px 16px rgba(187, 143, 95, 0.2),
+                inset 10px 8px 20px #443a35;
+        }
+
+        .rating-bubble {
+            position: absolute;
+            background-color: rgba(187, 143, 95, 0.8);
+            color: #fff5e8;
+            font-size: 0.85rem;
+            padding: 0.48rem 0.8rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-weight: 500;
+            box-shadow:
+                0 0 4px rgba(187, 143, 95, 0.6);
+           
+        }
+
+        .rating-bubble .stars {
+            color: #ffeea2;
+            font-size: 1rem;
+          
+        }
+
+        .rating-top-right {
+            top: 2.4rem;
+            right: -3.2rem;
+            max-width: 220px;
+        }
+
+        .rating-bottom-left {
+            bottom: 2.6rem;
+            left: -3.1rem;
+            max-width: 210px;
+        }
+
+        .background-shapes {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.15;
+            
+        }
+
+        .bean-left {
+            top: 7rem;
+            left: 12rem;
+            width: 38px;
+            height: 70px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: inset -6px 6px 12px #4b3c33;
+            background: #3a2c21;
+            position: absolute;
+            opacity: 0.15;
+            transform: rotate(-12deg);
+        }
+
+        .bean-center {
+            top: 9rem;
+            left: 18rem;
+            width: 42px;
+            height: 78px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: inset -8px 8px 13px #4e3a2f;
+            background: #473829;
+            position: absolute;
+            opacity: 0.15;
+            transform: rotate(10deg);
+        }
+
+        .bean-right {
+            top: 4rem;
+            left: 25rem;
+            width: 40px;
+            height: 75px;
+            border-radius: 50% 45% 50% 50% / 65% 60% 40% 40%;
+            box-shadow: inset -6px 7px 10px #3d2c22;
+            background: #3f2f24;
+            position: absolute;
+            opacity: 0.12;
+            transform: rotate(6deg);
+        }
+
+        .swirl {
+            position: absolute;
+            border: 2.6px solid #bb8f5f;
+            border-color: transparent;
+            border-top-color: rgba(187, 143, 95, 0.18);
+            border-radius: 50%;
+            box-sizing: border-box;
+            opacity: 0.22;
+        }
+
+        .swirl1 {
+            width: 54px;
+            height: 54px;
+            top: 8rem;
+            left: 30rem;
+            animation: swirl-rotation 15s linear infinite;
+        }
+
+        .swirl2 {
+            width: 34px;
+            height: 34px;
+            top: 10rem;
+            left: 27rem;
+            animation: swirl-rotation-reverse 12s linear infinite;
+        }
+
+        @keyframes swirl-rotation {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes swirl-rotation-reverse {
+            0% {
+                transform: rotate(360deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        .coffee-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.7rem;
+            margin-top: 4.2rem;
+            margin-bottom: 4rem;
+            
+        }
+
+        .card {
+            background: #1a1511;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow:inset 0 0 18px #3e3229,
+            0 3px 8px rgba(0, 0, 0, 0.7);
+            color: #dddcdc;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow:inset 0 0 28px #5c4a3e,
+            0 12px 24px rgba(187, 143, 95, 0.7);
+        }
+
+        .card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .card-content {
+            flex-grow: 1;
+            padding: 1rem 1.2rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 0.38rem;
+            color: #f6f3f1;
+        }
+
+        .card-desc {
+            font-size: 0.87rem;
+            line-height: 1.3;
+            color: #beb6aa;
+            flex-grow: 1;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.85rem;
+            color: #dbb87c;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: #f1c40f;
+            font-size: 1rem;
+           
+        }
+
+        .rating-score {
+            color: #af9b79;
+            font-size: 0.85rem;
+        }
+
+        .btn-more {
+            align-self: flex-end;
+            background: none;
+            border: 1.3px solid #b5a990;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.82rem;
+            color: #b5a990;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+          
+        }
+
+        .btn-more:hover {
+            background-color: #bb8f5f;
+            border-color: #bb8f5f;
+            color: #271c16;
+        }
+
+    
+        @media (max-width: 950px) {
+            .header-content {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .text-content {
+                max-width: 100%;
+            }
+
+            .image-wrapper {
+                order: -1;
+                max-width: 270px;
+                margin-bottom: 2.6rem;
+            }
+
+            .rating-bubble {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                display: none;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo" aria-label="Harry Cafe Logo">
+            <span class="logo-icon" aria-hidden="true">☕</span>
+            Harry Cafe
+        </div>
+        <ul role="menubar" aria-label="Primary Navigation">
+            <li role="none"><a role="menuitem" href="#" tabindex="0">Home</a></li>
+            <li role="none"><a role="menuitem" href="#">About</a></li>
+            <li role="none"><a role="menuitem" href="#">Our Product</a></li>
+            <li role="none"><a role="menuitem" href="#">Category</a></li>
+            <li role="none"><a role="menuitem" href="#">Contact Us</a></li>
+        </ul>
+        <div class="nav-search-register">
+            <button class="icon-search" aria-label="Search" title="Search">
+                <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+                    stroke-linejoin="round" height="20" width="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                    focusable="false">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+            <button class="btn-register" aria-label="Register to AD Cafe">
+                Register
+                <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+                    stroke-linejoin="round" height="16" width="16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                    focusable="false">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <section class="container" aria-label="Main Content">
+        <div class="header-content">
+            <article class="text-content">
+                <h1>Enjoy The Most <br><span class="highlight">Delicious Coffee</span></h1>
+                <p class="description">
+                    "A warm, aromatic cup of coffee with a smooth, velvety body and a perfect balance of bold flavor and gentle sweetness, leaving a lingering, comforting finish in every sip."
+                </p>
+                <div class="btn-group">
+                    <button class="btn-explore" aria-label="Explore coffee products">
+                        Explore
+                        <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"
+                            stroke-linecap="round" stroke-linejoin="round" height="18" width="18">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                    <button class="btn-order" aria-label="Order Coffee">
+                        Order Coffee
+                        <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"
+                            stroke-linecap="round" stroke-linejoin="round" height="20" width="20">
+                            <path d="M6 6h15l-1.5 9h-13z"></path>
+                            <circle cx="9" cy="20" r="1"></circle>
+                            <circle cx="18" cy="20" r="1"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </article>
+
+            <div class="image-wrapper" aria-label="Coffee cup image">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/36af4009-992e-41ae-bcbf-f3dc0fb69aae.png"
+                    alt="Close-up hand holding a black takeaway coffee cup with a white lid, cozy warm lighting, dark background"
+                    class="coffee-cup"
+                    onerror="this.onerror=null;this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e5f1389c-46ac-4da3-8952-1aac74bf05d8.png';" />
+                <div class="rating-bubble rating-top-right"
+                    aria-label="Overall rating for local business 4.9 stars out of 5">
+                    <div class="stars" aria-hidden="true">★★★★★</div>
+                    <div>4.9 out of 5 overall star <br>rating for all local business</div>
+                </div>
+                <div class="rating-bubble rating-bottom-left"
+                    aria-label="Overall rating for local business 4.9 stars out of 5">
+                    <div class="stars" aria-hidden="true">★★★★★</div>
+                    <div>4.9 out of 5 overall star <br>rating for all local business</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <div class="bean-left"></div>
+    <div class="bean-center"></div>
+    <div class="bean-right"></div>
+    <div class="swirl swirl1"></div>
+    <div class="swirl swirl2"></div>
+
+    <section class="container coffee-cards" aria-label="Featured coffee products">
+        <article class="card" tabindex="0" aria-label="Americano coffee product card">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/712e115c-c51c-442c-819c-732b06b31e1d.png"
+                alt="Glass of Americano coffee topped with whipped cream and chocolate drizzle surrounded by coffee beans"
+                onerror="this.onerror=null;this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7518c3e1-5f83-4397-ab88-b0005cfe3ec1.png';" />
+            <div class="card-content">
+                <h3 class="card-title">Americano</h3>
+                <p class="card-desc">A coffee drink typically made from equal parts espresso...</p>
+                <div class="rating-row" aria-label="Rating 4.9 stars out of 5">
+                    <div class="stars" aria-hidden="true">★★★★★</div>
+                    <div class="rating-score">(4.9)</div>
+                </div>
+                <button class="btn-more" aria-label="Read more about Americano coffee">More</button>
+            </div>
+        </article>
+        <article class="card" tabindex="0" aria-label="Black Coffee product card">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d1b9e113-3d34-487c-82ca-e38d25a6ab7b.png"
+                alt="Black coffee cup sitting on a bed of roasted coffee beans, seen from above, rich dark tones"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x270?text=Image+Unavailable';" />
+            <div class="card-content">
+                <h3 class="card-title">Black Coffee</h3>
+                <p class="card-desc">Black coffee is a hot coffee beverage simply made.</p>
+                <div class="rating-row" aria-label="Rating 4.9 stars out of 5">
+                    <div class="stars" aria-hidden="true">★★★★★</div>
+                    <div class="rating-score">(4.9)</div>
+                </div>
+                <button class="btn-more" aria-label="Read more about Black Coffee">More</button>
+            </div>
+        </article>
+        <article class="card" tabindex="0" aria-label="Mocha coffee product card">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3d9df4e4-fc40-47d6-9673-a2fb2a1d71d9.png"
+                alt="Mocha coffee glass cup with whipped cream topping, cinnamon sticks and cozy background"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x270?text=Image+Unavailable';" />
+            <div class="card-content">
+                <h3 class="card-title">Mocha</h3>
+                <p class="card-desc">A coffee drink known for its chocolate sweet, rich, and...</p>
+                <div class="rating-row" aria-label="Rating 4.9 stars out of 5">
+                    <div class="stars" aria-hidden="true">★★★★★</div>
+                    <div class="rating-score">(4.9)</div>
+                </div>
+                <button class="btn-more" aria-label="Read more about Mocha coffee">More</button>
+            </div>
+        </article>
+        <article class="card" tabindex="0" aria-label="Breve coffee product card">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1ac324e4-f3e3-4861-ac63-296129e02a97.png"
+                alt="Cup of Breve coffee with milk froth top, coffee beans arranged around cup, dark background"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x270?text=Image+Unavailable';" />
+            <div class="card-content">
+                <h3 class="card-title">Breve</h3>
+                <p class="card-desc">Breve is a coffee drink made with equal parts espresso and...</p>
+                <div class="rating-row" aria-label="Rating 4.9 stars out of 5">
+                    <div class="stars" aria-hidden="true">★★★★★</div>
+                    <div class="rating-score">(4.9)</div>
+                </div>
+                <button class="btn-more" aria-label="Read more about Breve coffee">More</button>
+            </div>
+        </article>
+    </section>
+</body>
+
+</html>
